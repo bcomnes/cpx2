@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "debounce": "^4.0.0",
-    "glob": "^14.0.3",
+    "glob": "^15.0.0",
     "glob2base": "0.0.12",
     "ignore": "^7.0.5",
     "minimatch": "^11.0.3",
