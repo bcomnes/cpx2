@@ -23,14 +23,18 @@
   "scripts": {
     "version": "releasearoni version",
     "prepublishOnly": "releasearoni",
-    "clean": "rm -rf lcov.info test-ws",
+    "postpublish": "npm run clean",
+    "clean": "run-p clean:*",
+    "clean:artifacts": "rm -rf lcov.info test-ws",
+    "clean:declarations-lib": "rm -rf $(find lib -type f -name '*.d.ts*' ! -name '*-types.d.ts')",
     "lint": "eslint",
     "test": "run-s test:*",
     "test:installed-check": "installed-check --ignore-dev",
     "test:lint": "eslint",
     "test:tsc": "tsc",
     "test:node-test": "node --test --experimental-test-coverage --test-reporter spec --test-concurrency=1 --test-timeout=90000",
-    "build": "tsc -p declaration.tsconfig.json",
+    "build": "npm run clean && run-p build:*",
+    "build:declaration": "tsc -p declaration.tsconfig.json",
     "watch": "node --watch --test --test-reporter spec --test-concurrency=1 --test-timeout=90000"
   },
   "dependencies": {

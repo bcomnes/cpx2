@@ -34,7 +34,7 @@ test('the packed declarations type-check in a strict NodeNext consumer', async t
     })
   }
   await symlink(join(root, 'node_modules'), join(source, 'node_modules'), 'junction')
-  run('npm run build', source)
+  run('npm run build:declaration', source)
   const packed = /** @type {{ filename: string }[]} */ (
     JSON.parse(run('npm pack --ignore-scripts --json --pack-destination ../consumer', source))
   )
